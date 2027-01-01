@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>学科选择 · 初中学习中心</title>
+<style>
+:root{
+  --paper:#f2ecdf; --panel:#fffdf7; --panel2:#f9f4e8; --ink:#212a31; --ink2:#48535d; --muted:#8b8474;
+  --line:#e3d9c4; --line2:#efe7d5;
+  --red:#b03a2e; --red-soft:#fbeae6; --gold:#9c751f; --gold-soft:#fbf1d9;
+  --green:#2e6f5b; --green-soft:#e3f0e9;
+  --shadow:0 8px 26px rgba(70,52,22,.09);
+  --serif:"Noto Serif SC","Source Han Serif SC","Songti SC","STSong","SimSun",serif;
+  --sans:"PingFang SC","Microsoft YaHei","Hiragino Sans GB","Noto Sans SC",sans-serif;
+}
+*{box-sizing:border-box;}
+html,body{min-height:100%;}
+body{
+  margin:0; font-family:var(--sans); color:var(--ink); background:var(--paper);
+  background-image:radial-gradient(circle at 12% 0%, rgba(176,58,46,.06), transparent 42%),radial-gradient(circle at 92% 8%, rgba(156,117,31,.08), transparent 40%);
+  -webkit-font-smoothing:antialiased; line-height:1.6;
+}
+a{color:inherit;text-decoration:none;}
+h1,h2,h3{font-family:var(--serif);margin:0;letter-spacing:.02em;}
+
+/* ---------- 顶栏 ---------- */
+.topbar{
+  display:flex; align-items:center; gap:22px;
+  padding:14px 28px; background:rgba(255,253,247,.92); backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);
+}
+.brand{display:flex;align-items:center;gap:12px;min-width:0;}
+.seal{
+  width:44px;height:44px;flex:0 0 44px;border-radius:11px;background:var(--red);color:#fff8ee;
+  font-family:var(--serif);font-size:24px;font-weight:700;display:flex;align-items:center;justify-content:center;
+  box-shadow:inset 0 0 0 2px rgba(255,255,255,.22), 0 4px 12px rgba(176,58,46,.28);
+}
+.brand h1{font-size:20px;line-height:1.2;white-space:nowrap;}
+.brand p{margin:2px 0 0;font-size:12px;color:var(--muted);white-space:nowrap;}
+.topbar .meta{margin-left:auto;display:flex;gap:8px;font-size:12px;color:var(--muted);}
+.topbar .meta span{padding:4px 10px;border-radius:999px;background:var(--panel2);border:1px solid var(--line2);white-space:nowrap;}
+
+/* ---------- 主体 ---------- */
+.wrap{max-width:1120px;margin:0 auto;padding:40px 24px 56px;}
+.hero{margin-bottom:30px;}
+.kicker{font-size:12px;letter-spacing:.22em;color:var(--gold);font-weight:700;margin:0 0 10px;}
+.hero h2{font-size:clamp(26px,4vw,38px);line-height:1.25;margin:0 0 10px;}
+.hero h2 em{font-style:normal;color:var(--red);}
+.hero p{margin:0;color:var(--ink2);font-size:14.5px;max-width:640px;line-height:1.9;}
+
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:18px;margin-top:8px;}
+.card{
+  position:relative;display:flex;flex-direction:column;gap:14px;padding:24px 24px 22px;border-radius:18px;
+  background:var(--panel);border:1px solid var(--line);box-shadow:var(--shadow);
+  transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease;overflow:hidden;
+}
+.card::before{content:"";position:absolute;left:0;top:0;right:0;height:4px;background:var(--accent,var(--red));opacity:.85;}
+.card.live:hover{transform:translateY(-4px);box-shadow:0 16px 36px rgba(70,52,22,.16);border-color:var(--accent);}
+.card.live:focus-visible{outline:3px solid var(--accent);outline-offset:3px;}
+.card.hist{--accent:var(--red);}
+.card.daofa{--accent:var(--green);}
+.card.soon{--accent:#b9ae97;background:linear-gradient(180deg,#fffdf7,#faf5e9);border-style:dashed;box-shadow:none;}
+.card-head{display:flex;align-items:center;gap:14px;}
+.badge{
+  width:54px;height:54px;flex:0 0 54px;border-radius:14px;display:flex;align-items:center;justify-content:center;
+  font-family:var(--serif);font-size:28px;font-weight:700;color:#fff8ee;background:var(--accent);
+  box-shadow:inset 0 0 0 2px rgba(255,255,255,.22), 0 6px 14px rgba(70,52,22,.18);
+}
+.card.soon .badge{background:#b9ae97;box-shadow:none;}
+.card-title{min-width:0;}
+.card-title h3{font-size:21px;line-height:1.3;}
+.card-title p{margin:2px 0 0;font-size:12px;color:var(--muted);}
+.card-desc{margin:0;font-size:13.5px;color:var(--ink2);line-height:1.85;min-height:50px;}
+.tags{display:flex;flex-wrap:wrap;gap:7px;list-style:none;margin:0;padding:0;}
+.tags li{font-size:12px;padding:4px 10px;border-radius:8px;background:var(--panel2);border:1px solid var(--line2);color:var(--ink2);}
+.card.daofa .tags li{background:var(--green-soft);border-color:#cfe3d8;color:#2a5a4a;}
+.card.hist .tags li{background:var(--red-soft);border-color:#f0d2cb;color:#8a2f25;}
+.card.soon .tags li{background:#f4efe2;color:var(--muted);}
+.card-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto;padding-top:6px;}
+.go{
+  display:inline-flex;align-items:center;gap:6px;padding:9px 18px;border-radius:10px;font-size:14px;font-weight:700;
+  background:var(--accent);color:#fff9f0;transition:transform .16s ease,filter .16s ease;
+}
+.card.live:hover .go{transform:translateX(3px);filter:brightness(1.06);}
+.card.soon .go{background:#e8e1cf;color:var(--muted);cursor:not-allowed;}
+.foot-note{font-size:12px;color:var(--muted);}
+
+.tips{margin-top:30px;display:flex;flex-wrap:wrap;gap:10px 22px;padding:14px 18px;border-radius:14px;background:var(--panel2);border:1px dashed var(--line);font-size:12.5px;color:var(--ink2);line-height:1.8;}
+.tips b{color:var(--ink);font-weight:700;}
+.pagefoot{margin-top:26px;font-size:12px;color:var(--muted);text-align:center;line-height:1.9;}
+
+@media (max-width:640px){
+  .topbar{padding:12px 16px;gap:12px;flex-wrap:wrap;}
+  .topbar .meta{margin-left:0;}
+  .wrap{padding:26px 16px 44px;}
+  .card{padding:20px 18px 18px;}
+  .card-desc{min-height:0;}
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="seal">学</span>
+    <div>
+      <h1>初中学习中心</h1>
+      <p>人教版 · 学科选择 · 中考复习</p>
+    </div>
+  </div>
+  <div class="meta">
+    <span>已上线 2 门</span>
+    <span>离线可用 · 进度存本机</span>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <p class="kicker">SUBJECTS</p>
+    <h2>选一门学科，<em>开始今天的复习</em></h2>
+    <p>每门学科都是一张可交互的知识树：考点按星级标注、闯关式自测、错题自动收集、问答题自动判分并给出得分点。数据保存在本机浏览器，不登录、不上传。</p>
+  </section>
+
+  <section class="cards">
+    <a class="card live hist" href="https://qingyang2608.github.io/history-knowledge-tree/" aria-label="进入初中历史知识树">
+      <div class="card-head">
+        <span class="badge">史</span>
+        <div class="card-title">
+          <h3>初中历史</h3>
+          <p>七上 · 七下 · 八上 · 八下 · 九上 · 九下</p>
+        </div>
+      </div>
+      <p class="card-desc">按时间轴串起六大册：朝代脉络、关联网、★★★ 中考高频考点。闯关地图 + 错题本 + 82 道问答题自动判分。</p>
+      <ul class="tags">
+        <li>时间轴知识树</li>
+        <li>82 道问答题</li>
+        <li>自动判分</li>
+        <li>错题本</li>
+      </ul>
+      <div class="card-foot">
+        <span class="go">进入学习 →</span>
+        <span class="foot-note">中考复习版</span>
+      </div>
+    </a>
+
+    <a class="card live daofa" href="https://qingyang2608.github.io/daofa-knowledge-tree/" aria-label="进入初中道德与法治知识树">
+      <div class="card-head">
+        <span class="badge">法</span>
+        <div class="card-title">
+          <h3>道德与法治</h3>
+          <p>七上 · 七下 · 八上 · 八下 · 九上 · 九下</p>
+        </div>
+      </div>
+      <p class="card-desc">六大册考点 + 开卷指南：材料关键词对接、答题模板、2027 时政热点。62 道问答题（含 2027 时政）自动判分。</p>
+      <ul class="tags">
+        <li>开卷得分指南</li>
+        <li>62 道问答题</li>
+        <li>2027 时政</li>
+        <li>自动判分</li>
+      </ul>
+      <div class="card-foot">
+        <span class="go">进入学习 →</span>
+        <span class="foot-note">开卷中考版</span>
+      </div>
+    </a>
+
+    <div class="card soon" aria-disabled="true">
+      <div class="card-head">
+        <span class="badge">待</span>
+        <div class="card-title">
+          <h3>其他科目</h3>
+          <p>语文 · 数学 · 英语 · 物理 · 化学 · 生物</p>
+        </div>
+      </div>
+      <p class="card-desc">同样的知识树 + 闯关 + 错题本 + 问答判分框架，正在准备中。先把历史、道法两门吃透，新科目上线后会出现在这里。</p>
+      <ul class="tags">
+        <li>筹备中</li>
+        <li>敬请期待</li>
+      </ul>
+      <div class="card-foot">
+        <span class="go">即将开放</span>
+        <span class="foot-note">可扩展</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="tips">
+    <span><b>学习进度</b>：存在本机浏览器（localStorage），清除浏览器数据或换设备会重置。</span>
+    <span><b>离线使用</b>：每门学科都提供了单文件 HTML，下载后可断网打开。</span>
+    <span><b>问答题判分</b>：按得分点/知识点判定「命中 / 半对 / 未答到」，支持手动改判。</span>
+  </section>
+
+  <p class="pagefoot">初中学习中心 · 人教版 · 历史 &amp; 道德与法治</p>
+</main>
+</body>
+</html>
